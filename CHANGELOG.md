@@ -62,6 +62,10 @@ root, so two mods bundling it never collide on the classpath. Consumers import t
   it drops the entries a clause rules out, logging each with its reason, and strips the clause off the
   rest, so a consumer filters once ahead of registration rather than once per loader.
 - `ItemFilter`, `TabFilter` — shared halves of filters whose final form differs per loader.
+- `EntryRenames` — carries a config line naming a renamed registry id onto the new name, keeping its
+  tuning fields and clauses. Registration reads the file the player already has, so without it a
+  rename leaves old configs registering the dead id and never the new one. It names every line it
+  rewrote, since the file on disk still says the old name.
 
 ### Fluids
 
@@ -99,6 +103,10 @@ root, so two mods bundling it never collide on the classpath. Consumers import t
 - `BiteBlock`, `StackedDisplayBlock`, `GenericDisplayBlockEntity`, `DisplayEntry`, `PatternRegistry` —
   blocks that show what is placed on or in them.
 - `FluidTankBlockEntity`, `StorageAccess` — fluid storage across the two loaders' incompatible APIs.
+- `FabricDataMaps` (Fabric) — registers a mod's own NeoForge `compostables` data map with Fabric's
+  composter, so one file drives both loaders.
+- `RegistryAliases` (per loader) — aliases ids a mod no longer registers to their replacements, over
+  each loader's own alias hook, so items in saved worlds load as the new entry.
 
 ### Recipes
 
